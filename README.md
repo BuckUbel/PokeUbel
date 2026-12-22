@@ -2,7 +2,7 @@
 
 This project aims to display information about Pokémon games.
 
-Visit it under https://buckubel.github.io/pokeubel
+Visit it under https://buckubel.github.io/PokeUbel
 
 ## Development
 

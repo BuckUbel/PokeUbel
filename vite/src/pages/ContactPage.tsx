@@ -30,8 +30,8 @@ function GamePage() {
               <Icon icon="meteor-icons:bluesky" /> buckubel.bsky.social</a></p>
           <p> This projekt auf github!
             <br />
-            <a href="https://github.com/buckubel/pokeubel" target="_blank">
-              <Icon icon="meteor-icons:github" /> https://github.com/buckubel/pokeubel</a></p>
+            <a href="https://github.com/buckubel/PokeUbel" target="_blank">
+              <Icon icon="meteor-icons:github" /> https://github.com/buckubel/PokeUbel</a></p>
         </Card>
         <Card headline={<h3> Weitere Seiten von mir </h3>}>
           <ul>
