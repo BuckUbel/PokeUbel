@@ -132,8 +132,8 @@ export function PokemonAttackCard(props: PokemonAttackCardProps) {
             </span>
             <span className={"attack-level"}>{attack.lv}</span>
             <span className={"attack-name"}>{attack.title}</span>
-            <span className="attack-accuracy">{attack.accuracy.slice(0, 4)}</span>
             <span className="attack-power">{attack.power.slice(0, 4)}</span>
+            <span className="attack-accuracy">{attack.accuracy.slice(0, 4)}</span>
             <span className={"attack-ap"}>{attack.ap} AP</span>
             {!!attack.category && <span className={"attack-category"}>
                <TagsContainer>

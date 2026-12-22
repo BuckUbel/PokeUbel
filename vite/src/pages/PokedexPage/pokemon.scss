@@ -523,13 +523,13 @@ nav, .navigation-vertical-opener-bubble {
       140px                    // Typ
       40px                     // Level
       minmax(120px, 1fr)       // Name (flexibel!)
-      70px                     // Accuracy
       50px                     // Power
+      70px                     // Accuracy
       70px                     // AP
       50px; // Kategorie
 
     @media (width >= responsive.$width-l) {
-      grid-template-columns: 140px 40px minmax(120px, 1fr)  70px 50px 70px 140px;
+      grid-template-columns: 140px 40px minmax(120px, 1fr) 50px 70px 70px 140px;
     }
     grid-auto-rows: minmax(44px, auto);
     align-items: center;
@@ -551,16 +551,15 @@ nav, .navigation-vertical-opener-bubble {
       display: block;
       align-items: center;
       justify-content: flex-end;
-      min-height: 40px;
       min-width: 0;
       padding: 0 4px;
-      line-height: 36px;
 
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
 
-      font-size: 24px;
+      line-height: 20px;
+      min-height: 20px;
     }
 
     .attack-type,
@@ -573,13 +572,13 @@ nav, .navigation-vertical-opener-bubble {
         width: 100%;
 
         .attack-category-tag-short {
-          @media (width < responsive.$width-m) or (width >= responsive.$width-l) {
+          @media ((width >= responsive.$width-xs) and (width < responsive.$width-m)) or (width >= responsive.$width-l) {
             display: none;
           }
         }
 
         .attack-category-tag-long {
-          @media (width >= responsive.$width-m) and (width < responsive.$width-l) {
+          @media (width < responsive.$width-xs) or ((width >= responsive.$width-m) and (width < responsive.$width-l)) {
             display: none;
           }
         }
@@ -597,11 +596,11 @@ nav, .navigation-vertical-opener-bubble {
     }
 
     @media (width < responsive.$width-m) {
-      grid-template-columns: 120px 80px minmax(0, 1fr) auto;
+      grid-template-columns: 120px 120px auto 80px;
 
       grid-template-areas:
-        "type level name accuracy"
-        "category ap power power ";
+        "type category power accuracy"
+        "level name name ap";
 
       row-gap: 0;
       padding: 2px;
@@ -618,6 +617,7 @@ nav, .navigation-vertical-opener-bubble {
 
       .attack-name {
         grid-area: name;
+        font-weight: bold;
       }
       .attack-accuracy {
         grid-area: accuracy;
@@ -638,8 +638,43 @@ nav, .navigation-vertical-opener-bubble {
       }
 
       > span:not(.attack-stats) {
-        min-height: 32px;
+        //min-height: 32px;
       }
+    }
+
+    @media (width < responsive.$width-s) {
+      //grid-template-columns: 120px auto  80px 80px;
+      //
+      //grid-template-areas:
+      //  "type power power accuracy "
+      //  "level name name name"
+      //  "category ap ap ap ";
+
+      //grid-template-columns: 120px 120px auto 80px 80px;
+      //
+      //grid-template-areas:
+      //  "type category power accuracy ap "
+      //  "level name name name name"
+
+      grid-template-columns: 120px minmax(40px, 120px) minmax(50px, auto) 80px;
+
+      grid-template-areas:
+        "type category power accuracy"
+        "level name name ap"
+    }
+
+    .attack-level {
+      text-align: right;
+    }
+
+    .attack-name {
+      text-align: left;
+    }
+
+    .attack-accuracy,
+    .attack-power,
+    .attack-ap {
+      text-align: right;
     }
   }
 }
