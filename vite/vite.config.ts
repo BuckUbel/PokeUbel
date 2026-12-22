@@ -1,5 +1,5 @@
 import {defineConfig, type Plugin} from 'vite'
-import react from '@vitejs/plugin-react-swc'
+import react from '@vitejs/plugin-react';
 import path from 'path';
 import {readFileSync} from 'node:fs';
 import fs from 'fs';
@@ -12,7 +12,7 @@ function copyIndexTo404(): Plugin {
   return {
     name: 'copy-index-to-404',
     closeBundle() {
-      const distDir = path.resolve(__dirname, 'dist')
+      const distDir = path.resolve(import.meta.dirname, 'dist')
       const indexHtml = path.join(distDir, 'index.html')
       const notFoundHtml = path.join(distDir, '404.html')
 
@@ -35,7 +35,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src') // Alias '@' für das 'src'-Verzeichnis
+      '@': path.resolve(import.meta.dirname, './src') // Alias '@' für das 'src'-Verzeichnis
     }
   }
 

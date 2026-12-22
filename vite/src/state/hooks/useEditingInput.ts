@@ -12,7 +12,7 @@ export function getSecuredNumberValue(value: string, min = -9999, max = 9999): n
   return securedValue;
 }
 
-export interface EditingInputProps<> {
+export interface EditingInputProps {
   state: UseAppStateType<string> | UseState<string>;
   getSecuredValue?: (value: string) => string;
   sideEffectOnChange?: (value: string) => void;
