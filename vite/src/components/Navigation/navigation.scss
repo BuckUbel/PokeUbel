@@ -23,19 +23,19 @@ nav {
   color: var(--navigation-font-color);
   box-shadow: inset black 0 0 10px 0;
 
-  @media (min-width: responsive.$width-m) and (max-width: responsive.$width-l) {
+  @media (width >= responsive.$width-m) and (width < responsive.$width-l) {
     .nav-link-item-title {
       display: none;
     }
   }
-  @media (min-width: responsive.$width-m) {
+  @media (width >= responsive.$width-m) {
     width: calc(100% - 2rem);
     height: calc(var(--nav-height) - 1rem);
     padding: 1rem 1rem 0 1rem;
   }
 
-  @media (max-width: responsive.$width-m) {
-    @media (max-width: responsive.$width-s) {
+  @media (width < responsive.$width-m) {
+    @media (width < responsive.$width-s) {
       display: none;
     }
     width: calc(var(--nav-width) + 1rem);
@@ -81,7 +81,7 @@ nav {
     }
 
     &.vertical-open {
-      @media (max-width: responsive.$width-s) {
+      @media (width < responsive.$width-s) {
         display: block;
       }
       width: calc(var(--nav-width-open) + 1rem);
@@ -105,7 +105,7 @@ nav {
 
   .navigation-container {
 
-    @media (min-width: responsive.$width-m) {
+    @media (width >= responsive.$width-m) {
       margin: 0 auto;
       max-width: calc(var(--width-l));
       text-align: left;
@@ -118,7 +118,7 @@ nav {
       ul {
         margin: 0;
         padding: 0;
-        @media (max-width: responsive.$width-l) {
+        @media (width < responsive.$width-l) {
           padding: 0 2rem;
         }
         display: flex;
@@ -141,7 +141,7 @@ nav {
       }
     }
 
-    @media (max-width: responsive.$width-m) {
+    @media (width < responsive.$width-m) {
 
       margin: 100px auto 0 auto;
       max-width: var(--width-l);
@@ -257,17 +257,17 @@ nav {
       display: block;
     }
 
-    @media (min-width: responsive.$width-m) {
+    @media (width >= responsive.$width-m) {
       display: none;
     }
   }
 }
 
 .navigation-vertical-opener-bubble {
-  @media (min-width: responsive.$width-s) {
+  @media (width >= responsive.$width-s) {
     display: none;
   }
-  @media (max-width: responsive.$width-m) {
+  @media (width < responsive.$width-m) {
     display: flex;
     position: fixed;
     left: 15px;
@@ -283,7 +283,7 @@ nav {
   }
 }
 #navigation-opener-icon{
-  @media (min-width: responsive.$width-m) {
+  @media (width >= responsive.$width-m) {
     display: none;
   }
 }

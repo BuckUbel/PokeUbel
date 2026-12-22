@@ -12,15 +12,15 @@ $width-xs: 480px;
   --width-xs: #{$width-xs};
 }
 
-.only-xs {@media (min-width: #{$width-s}) {    display: none;  }}
-.only-s {@media (max-width: #{$width-xs}) or (min-width: #{$width-m}) {    display: none;  }}
-.only-m {@media (max-width: #{$width-s}) or (min-width: #{$width-l}) {    display: none;  }}
-.only-l {@media (max-width: #{$width-m}) or (min-width: #{$width-xl}) {    display: none;  }}
-.only-xl {@media (max-width: #{$width-l}) {    display: none;  }}
+.only-xs {@media (width >= #{$width-s}) {    display: none;  }}
+.only-s {@media (width < #{$width-xs}) or (width >= #{$width-m}) {    display: none;  }}
+.only-m {@media (width < #{$width-s}) or (width >= #{$width-l}) {    display: none;  }}
+.only-l {@media (width < #{$width-m}) or (width >= #{$width-xl}) {    display: none;  }}
+.only-xl {@media (width < #{$width-l}) {    display: none;  }}
 
-.not-xs {@media (max-width: #{$width-xs}) {    display: none;  }}
-.not-s {@media (max-width: #{$width-s}) and (min-width: #{$width-xs}) {    display: none;  }}
-.not-m {@media (max-width: #{$width-m}) and (min-width: #{$width-s}) {    display: none;  }}
-.not-l {@media (max-width: #{$width-l}) and (min-width: #{$width-m}) {    display: none;  }}
-.not-xl {@media (max-width: #{$width-xl}) and (min-width: #{$width-l}) {    display: none;  }}
-.not-xxl {@media (min-width: #{$width-xl}) {    display: none;  }}
+.not-xs {@media (width < #{$width-xs}) {    display: none;  }}
+.not-s {@media (width < #{$width-s}) and (width >= #{$width-xs}) {    display: none;  }}
+.not-m {@media (width < #{$width-m}) and (width >= #{$width-s}) {    display: none;  }}
+.not-l {@media (width < #{$width-l}) and (width >= #{$width-m}) {    display: none;  }}
+.not-xl {@media (width < #{$width-xl}) and (width >= #{$width-l}) {    display: none;  }}
+.not-xxl {@media (width >= #{$width-xl}) {    display: none;  }}

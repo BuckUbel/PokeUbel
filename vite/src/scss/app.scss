@@ -7,19 +7,19 @@
   display: flex;
   flex-direction: column;
 
-  @media (max-width: responsive.$width-xl) {
+  @media (width < responsive.$width-xl) {
     max-width: var(--width-xl);
   }
-  @media (max-width: responsive.$width-l) {
+  @media (width < responsive.$width-l) {
     max-width: var(--width-l);
   }
-  @media (max-width: responsive.$width-m) {
+  @media (width < responsive.$width-m) {
     max-width: var(--width-m);
   }
-  @media (max-width: responsive.$width-s) {
+  @media (width < responsive.$width-s) {
     max-width: var(--width-s);
   }
-  @media (max-width: responsive.$width-xs) {
+  @media (width < responsive.$width-xs) {
     max-width: var(--width-xs);
   }
 
@@ -74,13 +74,13 @@
 }
 
 .container-row {
-  @media (max-width: responsive.$width-s) {
+  @media (width < responsive.$width-s) {
     flex-direction: column;
     &.container-row-mini {
       flex-direction: row;
     }
   }
-  @media (max-width: responsive.$width-l) {
+  @media (width < responsive.$width-l) {
     &.container-row-maxi {
       flex-direction: column;
     }

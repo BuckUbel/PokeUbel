@@ -32,7 +32,7 @@ html, body {
   position: relative;
   text-align: center;
   width:100%;
-  @media (min-width: responsive.$width-m) {
+  @media (width >= responsive.$width-m) {
     max-width: var(--width-l);
 
     width: calc(90% - (var(--app-horizontal-padding) * 2));
@@ -41,13 +41,13 @@ html, body {
     padding: calc(var(--nav-height) + var(--app-vertical-padding)) var(--app-horizontal-padding) calc(var(--footer-height) + var(--app-vertical-padding)) var(--app-horizontal-padding);
   }
 
-  @media (max-width: responsive.$width-m) {
+  @media (width < responsive.$width-m) {
     margin: 0 auto;
     width: calc(100% - (var(--app-horizontal-padding) * 2));
     min-height: calc(100dvh - (var(--nav-width) + var(--app-vertical-padding) + var(--footer-height) + var(--app-vertical-padding)));
     padding: var(--app-vertical-padding) var(--app-horizontal-padding) calc(var(--footer-height) + var(--app-vertical-padding)) calc(var(--nav-width) + var(--app-horizontal-padding));
   }
-  @media (max-width: responsive.$width-s) {
+  @media (width < responsive.$width-s) {
     margin: 0 auto;
     width: calc(100% - (var(--app-horizontal-padding) * 3.5));
     min-height: calc(100dvh - (var(--nav-width) + var(--app-vertical-padding) + var(--footer-height) + var(--app-vertical-padding)));

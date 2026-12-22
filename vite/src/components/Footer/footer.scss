@@ -9,11 +9,11 @@ footer {
   color: var(--navigation-font-color);
   padding: 1rem;
 
-  @media (min-width: responsive.$width-m) {
+  @media (width >= responsive.$width-m) {
     left: 0;
     width: calc(100% - 2rem);
   }
-  @media (max-width: responsive.$width-m) {
+  @media (width < responsive.$width-m) {
     left: calc(var(--nav-width) + 2rem);
     width: calc(100% - calc(var(--nav-width) + 6rem));
   }
@@ -25,7 +25,7 @@ footer {
     text-align: left;
     display: flex;
     gap: 32px;
-    @media (max-width: responsive.$width-m) {
+    @media (width < responsive.$width-m) {
       flex-direction: column;
       gap: 4px;
     }
@@ -48,11 +48,11 @@ footer {
         height: 25px;
       }
 
-      @media (min-width: responsive.$width-m) {
+      @media (width >= responsive.$width-m) {
         border-left: 1px solid var(--navigation-spacer-color);
         border-right: 1px solid var(--navigation-spacer-color);
       }
-      @media (max-width: responsive.$width-m) {
+      @media (width < responsive.$width-m) {
         flex-direction: row;
         &#footer-list-1 {
           padding-bottom: 1rem;
@@ -63,7 +63,7 @@ footer {
           border-top: 1px solid var(--navigation-spacer-color);
         }
       }
-      @media (max-width: responsive.$width-s) {
+      @media (width < responsive.$width-s) {
         flex-direction: column;
       }
 
@@ -80,7 +80,7 @@ footer {
         border-right: none;
       }
 
-      @media (max-width: responsive.$width-l) {
+      @media (width < responsive.$width-l) {
         display: none;
       }
     }

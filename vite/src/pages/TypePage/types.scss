@@ -110,7 +110,7 @@ $hover-bg: var(--color-primary-darker);
   line-height: 1.25;
 }
 
-@media (max-width: 768px) {
+@media (width < 768px) {
   $cell-size-mobile: 72px;
   $header-col-width-mobile: 104px;
   $header-row-height-mobile: 48px;

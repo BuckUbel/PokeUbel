@@ -27,7 +27,7 @@
     }
   }
 
-  @media (max-width: 640px) {
+  @media (width < 640px) {
     flex-direction: row;
     .container-row {
       flex-direction: row;
@@ -85,7 +85,7 @@
 
   .pokemon-actions-container {
     max-height: 45px;
-    @media (min-width: responsive.$width-s) {
+    @media (width >= responsive.$width-s) {
       justify-content: center;
       flex-wrap: nowrap;
     }
@@ -345,7 +345,7 @@
     width: 150px;
   }
 
-  @media (max-width: responsive.$width-s) {
+  @media (width < responsive.$width-s) {
     flex-direction: row;
   }
 }
@@ -357,7 +357,7 @@
   left: calc(50% - 37px);
   top: 15px;
 
-  @media (max-width: responsive.$width-m) {
+  @media (width < responsive.$width-m) {
     display: none;
   }
 
@@ -415,7 +415,7 @@ nav, .navigation-vertical-opener-bubble {
 }
 
 .poke-detail-search {
-  @media (min-width: responsive.$width-s) {
+  @media (width >= responsive.$width-s) {
     .container-row {
       flex-wrap: nowrap;
     }
@@ -475,7 +475,7 @@ nav, .navigation-vertical-opener-bubble {
   li {
     display: flex;
     align-items: center;
-    @media (max-width: responsive.$width-s) {
+    @media (width < responsive.$width-s) {
       flex-wrap: wrap;
     }
 

@@ -139,7 +139,7 @@ button, .button {
   &.half-width {
     width: calc(50% - 4px);
     box-sizing: border-box;
-    @media (max-width: responsive.$width-s) {
+    @media (width < responsive.$width-s) {
       width: 100%;
     }
   }
@@ -298,7 +298,7 @@ button, .button {
 
     min-width: 200px;
 
-    @media (max-width: responsive.$width-m) {
+    @media (width < responsive.$width-m) {
       min-width: 100px;
     }
   }

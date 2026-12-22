@@ -35,10 +35,10 @@
 
   &.card-small {
     max-width: responsive.$width-s;
-    @media (max-width: responsive.$width-m) {
+    @media (width < responsive.$width-m) {
       max-width: 100%
     }
-    @media (max-width: responsive.$width-s) {
+    @media (width < responsive.$width-s) {
       //max-width: #{responsive.$width-xs};
     }
   }

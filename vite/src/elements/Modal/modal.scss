@@ -15,7 +15,7 @@ $modal-width-margin: var(--nav-width);
   background: rgba(0, 0, 0, 0.6);
   z-index: var(---zIndex-modal);
 
-  @media (max-width: responsive.$width-s) {
+  @media (width < responsive.$width-s) {
     top: var(--nav-height);
     height: 100%;
   }
@@ -37,7 +37,7 @@ $modal-width-margin: var(--nav-width);
     border-radius: 10px;
     box-shadow: 0 0 20px 4px var(--color-primary);
 
-    @media (max-width: responsive.$width-s) {
+    @media (width < responsive.$width-s) {
       width: calc(100% - 4rem);
       //width: 100%;
       //max-height: 100% !important;
@@ -132,7 +132,7 @@ $modal-width-margin: var(--nav-width);
     width: calc(100% - 2rem);
     border-radius: 10px;
     overflow: hidden;
-    @media (max-width: responsive.$width-s) {
+    @media (width < responsive.$width-s) {
       max-height: 400px;
       scroll-snap-type: x mandatory;
       overflow-x: auto;
@@ -154,7 +154,7 @@ $modal-width-margin: var(--nav-width);
     //overflow: hidden;
     height: unset;
 
-    @media (max-width: responsive.$width-s) {
+    @media (width < responsive.$width-s) {
       //max-height: 850px !important;
       height: unset;
       top: 0;
