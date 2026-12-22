@@ -415,14 +415,43 @@ nav, .navigation-vertical-opener-bubble {
 }
 
 .poke-detail-search {
-  @media (width >= responsive.$width-s) {
-    .container-row {
-      flex-wrap: nowrap;
-    }
+  .container-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "prev search next";
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: nowrap;
   }
-  .breadcrumbs-button, .breadcrumbs-secondary-button {
-    //flex: 1 1 300px;
-    min-width: 200px;
+
+  .breadcrumbs-button {
+    grid-area: prev;
+  }
+
+  .breadcrumbs-secondary-button {
+    grid-area: next;
+  }
+
+  // Falls TextField ein Wrapper-Div rendert, greift das auch ohne extra Klasse
+  .container-row > :not(.breadcrumbs-button):not(.breadcrumbs-secondary-button) {
+    grid-area: search;
+    min-width: 0;
+    width: 100%;
+  }
+
+  @media (width < responsive.$width-m) {
+    .container-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        "prev next"
+        "search search";
+    }
+
+    .breadcrumbs-button,
+    .breadcrumbs-secondary-button {
+      width: 100%;
+      min-width: 0; // überschreibt deine 200px, damit nichts überläuft
+    }
   }
 }
 
@@ -464,8 +493,24 @@ nav, .navigation-vertical-opener-bubble {
   }
 }
 
+.pokemon-evo-col {
+  flex: 1 1 40%;
+  min-width: 0;
+}
 
-.pokemon-attack-card {
+.pokemon-evo-card {
+  @media (width < responsive.$width-m) {
+    //max-width: calc(100vw - 160px);
+  }
+  @media (width < responsive.$width-s) {
+    max-width: calc(100% - 2rem)
+  }
+}
+
+.card.pokemon-attack-card {
+  min-width: 0;
+  flex: 1 1 60%;
+
   ul {
     margin: 0;
     list-style-type: none;
@@ -473,64 +518,128 @@ nav, .navigation-vertical-opener-bubble {
   }
 
   li {
-    display: flex;
+    display: grid;
+    grid-template-columns:
+      140px                    // Typ
+      40px                     // Level
+      minmax(120px, 1fr)       // Name (flexibel!)
+      70px                     // Accuracy
+      50px                     // Power
+      70px                     // AP
+      50px; // Kategorie
+
+    @media (width >= responsive.$width-l) {
+      grid-template-columns: 140px 40px minmax(120px, 1fr)  70px 50px 70px 140px;
+    }
+    grid-auto-rows: minmax(44px, auto);
     align-items: center;
-    @media (width < responsive.$width-s) {
-      flex-wrap: wrap;
-    }
+    column-gap: 6px;
+    padding: 4px 0;
+    min-width: 0;
 
-    span {
-      display: block;
-      line-height: 40px;
-      padding: 0 4px;
-      //border: 1px solid white;
-      min-height: 40px;
-      vertical-align: middle;
-      text-align: right;
-
-      direction: rtl;
-      text-overflow: ellipsis;
-      overflow: hidden;
-      text-wrap: nowrap;
-    }
-
-    .attack-type, .attack-category {
-      width: 100px;
-
-      .tag {
-        width: 100px;
-      }
-    }
-
-    .attack-level {
-      width: 30px;
-      font-weight: bold;
-    }
-
-    .attack-name {
-      width: 200px
-    }
-
-    .attack-ap {
-      width: 50px;
-      direction: ltr;
-    }
-
-    .attack-default {
-      width: 40px
+    &:not(:last-child) {
+      border-bottom: 1px solid white;
     }
 
     &:hover {
       color: var(--color-primary);
       filter: brightness(1.5);
-      background: var(--background-color-light)
+      background: var(--background-color-light);
     }
 
-    &:not(:last-child) {
-      //padding-bottom: 4px;
-      padding: 2px 0;
-      border-bottom: 1px solid white;
+    > span {
+      display: block;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 40px;
+      min-width: 0;
+      padding: 0 4px;
+      line-height: 36px;
+
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      font-size: 24px;
+    }
+
+    .attack-type,
+    .attack-category {
+      justify-content: center;
+      padding: 2px;
+
+      .tag,
+      .tags-container {
+        width: 100%;
+
+        .attack-category-tag-short {
+          @media (width < responsive.$width-m) or (width >= responsive.$width-l) {
+            display: none;
+          }
+        }
+
+        .attack-category-tag-long {
+          @media (width >= responsive.$width-m) and (width < responsive.$width-l) {
+            display: none;
+          }
+        }
+      }
+    }
+
+    .attack-level {
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .attack-name {
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    @media (width < responsive.$width-m) {
+      grid-template-columns: 120px 80px minmax(0, 1fr) auto;
+
+      grid-template-areas:
+        "type level name accuracy"
+        "category ap power power ";
+
+      row-gap: 0;
+      padding: 2px;
+
+      .attack-type {
+        grid-area: type;
+        justify-content: flex-start;
+      }
+
+      .attack-level {
+        grid-area: level;
+        justify-content: flex-end;
+      }
+
+      .attack-name {
+        grid-area: name;
+      }
+      .attack-accuracy {
+        grid-area: accuracy;
+      }
+      .attack-power {
+        grid-area: power;
+      }
+
+      .attack-category {
+        grid-area: category;
+        justify-content: flex-end;
+      }
+
+      .attack-ap {
+        grid-area: ap;
+        justify-content: flex-end;
+        min-height: 28px;
+      }
+
+      > span:not(.attack-stats) {
+        min-height: 32px;
+      }
     }
   }
-
 }

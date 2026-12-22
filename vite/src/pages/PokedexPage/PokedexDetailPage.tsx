@@ -16,7 +16,6 @@ import {searchPokeString} from "@/helper/searchPokeString.ts";
 import TextField from "@/elements/Input/TextField.tsx";
 import {Icon} from "@iconify/react";
 import {Pokemon} from "@/data/Pokemon.ts";
-import ImageBTX from "@/elements/Image/ImageBTX.tsx";
 
 function getRegionName(nationalId: string) {
   let region = getPostScore(nationalId);
@@ -111,7 +110,7 @@ function PokedexDetailPage() {
                      label={"Schnellsuche..."}
                      labelAsPlaceholder
                      info={searchString ?
-            <Icon icon={"ant-design:close-outlined"} width="30" height="30" color={"red"}/> : undefined}/>
+                       <Icon icon={"ant-design:close-outlined"} width="30" height="30" color={"red"}/> : undefined}/>
 
           {nextPokemon && <button
             className={"breadcrumbs-secondary-button"}
@@ -123,7 +122,7 @@ function PokedexDetailPage() {
       <div className={"container-col"}>
         <div className={"container-row container-row-maxi"} style={{flexWrap: "nowrap"}}>
           <PokemonAttackCard id={id} selectedTitleIndex={selectedTitleIndex}/>
-          <div className={"container-col"} style={{flex: "1 1 auto", minWidth: "0"}}>
+          <div className={"container-col pokemon-evo-col"}>
             <PokemonEvoCard id={id} selectedTitleIndex={selectedTitleIndex}/>
             <CollapseCard
               style={{minHeight: noForms ? "60px" : "initial"}}

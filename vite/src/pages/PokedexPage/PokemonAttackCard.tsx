@@ -24,7 +24,7 @@ export function PokemonAttackCard(props: PokemonAttackCardProps) {
   const navigate = useNavigate()
 
   const {id, selectedTitleIndex} = props;
-  const selectedTitleObj = TitlesArray[selectedTitleIndex ?? TitlesArray.length -3];
+  const selectedTitleObj = TitlesArray[selectedTitleIndex ?? TitlesArray.length - 3];
   const selectedTitle = selectedTitleObj?.title ?? "";
 
   const [pokedex] = useAppState("pokedex", "pokedex");
@@ -66,7 +66,7 @@ export function PokemonAttackCard(props: PokemonAttackCardProps) {
   if (titleGenObj?.endDex < pokeIdNumber) headline = `Pokedex von ${selectedTitle} geht nur bis ${titleGenObj?.endDex}`
   if (titleGenNumber < pokemon?.generation) {
     headline = `Kommt nicht in ${selectedTitle} vor`
-    if(!selectedTitle) headline = `Wähle ein Spiel aus um Attacken hier zu sehen!`
+    if (!selectedTitle) headline = `Wähle ein Spiel aus um Attacken hier zu sehen!`
   }
 
   useEffect(() => {
@@ -102,7 +102,7 @@ export function PokemonAttackCard(props: PokemonAttackCardProps) {
 
   return <CollapseCard
     className={"pokemon-attack-card"}
-    style={{flex: "0 0 auto", minWidth: "300px", minHeight: noAttacksAvailable ? "90px" : "initial"}}
+    style={{minHeight: noAttacksAvailable ? "90px" : "initial"}}
     collapseState={shadowUseAppState({
       state: noAttacksAvailable || detailAttackCollapsed[0],
       setState: detailAttackCollapsed[1]
@@ -132,12 +132,15 @@ export function PokemonAttackCard(props: PokemonAttackCardProps) {
             </span>
             <span className={"attack-level"}>{attack.lv}</span>
             <span className={"attack-name"}>{attack.title}</span>
-            <span className={"attack-default"}>{attack.accuracy}</span>
-            <span className={"attack-default"}>{attack.power}</span>
+            <span className="attack-accuracy">{attack.accuracy.slice(0, 4)}</span>
+            <span className="attack-power">{attack.power.slice(0, 4)}</span>
             <span className={"attack-ap"}>{attack.ap} AP</span>
             {!!attack.category && <span className={"attack-category"}>
                <TagsContainer>
-                <ColorTag filled color={getColorByCategory(attack.category)}>{attack.category}</ColorTag>
+                <ColorTag className={"attack-category-tag-short"} filled
+                          color={getColorByCategory(attack.category)}>{attack.category.slice(0, 1)}</ColorTag>
+                <ColorTag className={"attack-category-tag-long"} filled
+                          color={getColorByCategory(attack.category)}>{attack.category}</ColorTag>
               </TagsContainer>
           </span>}
           </li>

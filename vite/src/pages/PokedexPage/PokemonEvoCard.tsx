@@ -39,7 +39,7 @@ export function PokemonEvoCard(props: PokemonEvoCardProps) {
 
   return <CollapseCard
     style={{minHeight: noEvolutions ? "60px" : "330px"}}
-    className={"no-filter"}
+    className={"pokemon-evo-card no-filter"}
     collapseState={shadowUseAppState({
       state: noEvolutions || detailEvolutionCollapsed[0],
       setState: detailEvolutionCollapsed[1]
