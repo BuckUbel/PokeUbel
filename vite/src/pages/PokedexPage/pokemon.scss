@@ -460,6 +460,11 @@ nav, .navigation-vertical-opener-bubble {
 
   text-shadow: #0d0d0d 1px 1px;
 
+  .tag {
+    text-shadow: none;
+    box-shadow: #0d0d0d 4px 4px 10px 4px;
+  }
+
   .card-header, .card-content, .tag {
     position: relative;
     z-index: 1;
