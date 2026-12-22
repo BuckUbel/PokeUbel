@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "version": "V1.0.0-alpha-02",
+      "date": "20.12.2026",
+      "list": [
+        "Add attack display to detail page",
+        "Improve text field usage",
+        "Improve navigation on detail page",
+        "Add search page",
+        "Add more settings/designs"
+      ]
+    },
+    {
+      "version": "V1.0.0-alpha-01",
+      "date": "15.12.2026",
+      "list": [
+        "Add poke buddy",
+        "Add poke detail page",
+        "Add ProgressRow to display evolutions",
+        "Improve Breadcrumbs to get to the last selected monster"
+      ]
+    },
+    {
+      "version": "V1.0.0-alpha-00",
+      "title": "Start of this project",
+      "date": "26.11.2026 - 09.12.2026",
+      "list": [
+        "Add pokedex data",
+        "Add poke sprites",
+        "Add attackdex data",
+        "Add custom game navigation",
+        "Add game selection",
+        "Add pokedex list site"
+      ]
+    }
+  ]
+}
