@@ -28,7 +28,7 @@ function SettingsPage() {
   const [LSSuccess, setLSSuccess] = useState("")
   useEffect(() => {
     const completeLS = new LocalStorageKeys()
-    const allLocalStorageKeys = Object.keys(completeLS) as Array<keyof LocalStorageKeys>;
+    const allLocalStorageKeys = Object.keys(completeLS) as Array<keyof LocalStorageKeys & string>;
     allLocalStorageKeys.forEach((key) => {
       const {getData} = useLocalStorage(key);
       completeLS[key] = getData();

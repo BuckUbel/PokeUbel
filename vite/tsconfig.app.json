@@ -1,8 +1,7 @@
 {
   "compilerOptions": {
-    "baseUrl": ".", // Setzt das Basisverzeichnis des Projekts (meist das Root-Verzeichnis)
     "paths": {
-      "@/*": ["src/*"] // Deckt alle Importe ab, die von 'src' ausgehen
+      "@/*": ["./src/*"]
     },
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "target": "ES6",
@@ -24,7 +23,7 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
     "noUnusedLocals": false,
-    "noUnusedParameters": false,
+    "noUnusedParameters": false
   },
   "include": [
     "src",

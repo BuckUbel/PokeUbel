@@ -69,7 +69,7 @@ function PokemonSelector() {
       if (selectedType) {
         resultPokemon = resultPokemon.filter((poke) => poke.types.includes(selectedType));
       }
-      if (showFilteredPokemonOnTitle) resultPokemon = resultPokemon.filter((poke) => poke?.generation ?? 0 <= selectedTitle?.generation ?? 99)
+      if (showFilteredPokemonOnTitle) resultPokemon = resultPokemon.filter((poke) => (poke?.generation ?? 0) <= (selectedTitle?.generation ?? 99))
 
       setSearchPokemon(sortPokedex(resultPokemon));
       setLimit(defaultLimit);

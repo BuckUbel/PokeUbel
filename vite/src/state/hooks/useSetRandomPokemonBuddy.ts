@@ -12,7 +12,7 @@ export function useSetRandomPokemonBuddy(){
     let timeout = 0;
     let step = Math.min(500, Math.max(50, 2000 / Math.max(1, count)));
     const shrink = step / Math.max(1, count);
-    const timeouts = [] as NodeJS.Timeout[];
+    const timeouts = [] as any[];
     for (let i = 0; i < count; i++) {
       timeouts.push(setTimeout(() => {
         setPokemonBuddy(null);
