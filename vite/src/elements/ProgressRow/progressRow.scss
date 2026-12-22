@@ -1,5 +1,7 @@
 .progress-row-container {
   position: relative;
+  //noinspection CssInvalidPropertyValue
+  contain: inline-size;
 }
 
 .progress-row {
