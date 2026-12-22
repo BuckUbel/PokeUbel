@@ -1,0 +1,144 @@
+@use '@/scss/animation.scss';
+@use '@/scss/values/responsive' as responsive;
+
+$cell-size: 90px;
+$header-col-width: 90px;
+$header-row-height: 60px;
+$border-color: #d9dee7;
+$surface-bg: var(--bg-color);
+$header-bg: var(--navigation-bg-color);
+$hover-bg: var(--color-primary-darker);
+
+.type-chart-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 80vh;
+  -webkit-overflow-scrolling: touch;
+  background: $surface-bg;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+}
+
+.type-chart {
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: 100%;
+}
+
+.type-chart__row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+
+  &--header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: $header-bg;
+  }
+}
+
+.type-chart__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 $cell-size;
+  width: $cell-size;
+  min-height: $cell-size;
+  box-sizing: border-box;
+  border-right: 1px solid $border-color;
+  border-bottom: 1px solid $border-color;
+  padding: 6px;
+  font-size: 0.875rem;
+  user-select: none;
+
+  &:last-child {
+    border-right: 0;
+  }
+
+  &--corner {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    flex: 0 0 $header-col-width;
+    width: $header-col-width;
+    min-height: $header-row-height;
+    background: $header-bg;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-align: center;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.04);
+  }
+
+  &--header {
+    min-height: $header-row-height;
+    background: $header-bg;
+  }
+
+  &--row-header {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    flex: 0 0 $header-col-width;
+    width: $header-col-width;
+    background: $header-bg;
+    justify-content: flex-start;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.04);
+  }
+
+  &--data {
+    --color-cell: $surface-bg;
+
+    background: var(--color-cell);
+    transition: background-color 0.12s ease;
+
+    &:hover {
+      filter: brightness(1.4);
+      cursor: pointer;
+    }
+  }
+}
+
+.type-chart__row:last-child .type-chart__cell {
+  border-bottom: 0;
+}
+
+.type-chart__axis-label {
+  line-height: 1.25;
+}
+
+@media (max-width: 768px) {
+  $cell-size-mobile: 72px;
+  $header-col-width-mobile: 104px;
+  $header-row-height-mobile: 48px;
+
+  .type-chart__cell {
+    flex: 0 0 $cell-size-mobile;
+    width: $cell-size-mobile;
+    min-height: $cell-size-mobile;
+    padding: 4px;
+    font-size: 0.75rem;
+
+    &--corner,
+    &--row-header {
+      flex: 0 0 $header-col-width-mobile;
+      width: $header-col-width-mobile;
+    }
+
+    &--corner,
+    &--header {
+      min-height: $header-row-height-mobile;
+    }
+  }
+}
+
+
+
+
+
+
+
+

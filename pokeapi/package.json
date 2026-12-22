@@ -1,0 +1,23 @@
+{
+  "name": "pokeapi",
+  "version": "1.0.0",
+  "description": "project to download some specific pokemon data",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "npx nodemon",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "nodemon": "^3.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.3"
+  },
+  "dependencies": {
+    "pokedex-promise-v2": "^4.2.1",
+    "ts-node": "^10.9.2"
+  }
+}

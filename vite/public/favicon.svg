@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+    <defs>
+        <clipPath id="ball-clip">
+            <circle cx="100" cy="100" r="88"/>
+        </clipPath>
+        <radialGradient id="shading" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25"/>
+            <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
+        </radialGradient>
+    </defs>
+
+
+    <g clip-path="url(#ball-clip)">
+        <!-- top ball color-->
+        <rect x="0" y="100" width="200" height="100" fill="#a1a5f9"/>
+        <!-- bottom ball color  -->
+        <rect x="0" y="0" width="200" height="100" fill="#00a0ff"/>
+
+        <circle cx="25" cy="55" r="40" fill="#44dd44"/>
+        <circle cx="100" cy="15" r="28" fill="#fff" opacity="0.8"/>
+        <circle cx="175" cy="55" r="40" fill="#44dd44"/>
+        <circle cx="100" cy="100" r="88" fill="url(#shading)"/>
+
+
+        <rect x="0" y="94" width="200" height="12" fill="#1e293b"/>
+    </g>
+
+    <!--  border  -->
+    <circle cx="100" cy="100" r="88" fill="none" stroke="#1e293b" stroke-width="8"/>
+    <!-- black/white press-button-circle   -->
+    <circle cx="100" cy="100" r="28" fill="#f8fafc" stroke="#1e293b" stroke-width="7"/>
+    <!-- green press-button-circle   -->
+    <circle cx="100" cy="100" r="16" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+    <!-- specular circle-->
+<!--    <ellipse cx="62" cy="52" rx="20" ry="10" transform="rotate(-35 62 52)" fill="#ffffff" opacity="0.35"/>-->
+</svg>

@@ -1,0 +1,61 @@
+import {AppState} from "./AppState.ts";
+
+export const defaultAppState: AppState = {
+  app: {
+    infoMessage: "",
+    infoMessageState: "",
+    openModal: undefined,
+    openVerticalNav: false,
+  },
+  settings: {
+    firstStart: null,
+    version: null,
+    isFirstStart: true,
+    isNewVersion: false,
+    showFilteredPokemonOnTitle: true,
+    sortRegionalsExtra: true,
+    pokemonBuddy: null,
+    devMode: false,
+  },
+  design:{
+    reducedMotion: true,
+    coloredPokedex: false,
+    coloredNavigation: true,
+    oledBlack: false,
+  },
+  pokedex:{
+    openGen: {},
+    pokedex: {},
+    namedex: {},
+    gendex: {},
+    attackdex: {},
+    lastViewedPokemon: null,
+    currentViewedPokemon: null,
+  },
+  gameHelper:{
+    selectedGen: {},
+    selectedTeam: {},
+    selectedTitle: -1,
+    selectedFilterType: "",
+    selectedFilterText: "",
+    genSelectorCollapsed: true,
+    pokemonSelectorCollapsed: false,
+    pokemonTeamCollapsed: false,
+    detailImagesCollapsed: false,
+    detailAttackCollapsed: false,
+    detailEvolutionCollapsed: true,
+    detailFormCollapsed: false,
+  },
+  dev: {
+    tag1: false,
+    tag2: false,
+    tag3: false,
+    tag4: false,
+    notificationReload: false,
+    onOff1: false,
+    onOff2: false,
+    onOff3: false,
+    levelState: 0,
+  },
+};
+

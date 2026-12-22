@@ -1,0 +1,26 @@
+$width-xl: 1920px;
+$width-l: 1280px;
+$width-m: 960px;
+$width-s: 640px;
+$width-xs: 480px;
+
+:root {
+  --width-xl: #{$width-xl};
+  --width-l: #{$width-l};
+  --width-m: #{$width-m};
+  --width-s: #{$width-s};
+  --width-xs: #{$width-xs};
+}
+
+.only-xs {@media (min-width: #{$width-s}) {    display: none;  }}
+.only-s {@media (max-width: #{$width-xs}) or (min-width: #{$width-m}) {    display: none;  }}
+.only-m {@media (max-width: #{$width-s}) or (min-width: #{$width-l}) {    display: none;  }}
+.only-l {@media (max-width: #{$width-m}) or (min-width: #{$width-xl}) {    display: none;  }}
+.only-xl {@media (max-width: #{$width-l}) {    display: none;  }}
+
+.not-xs {@media (max-width: #{$width-xs}) {    display: none;  }}
+.not-s {@media (max-width: #{$width-s}) and (min-width: #{$width-xs}) {    display: none;  }}
+.not-m {@media (max-width: #{$width-m}) and (min-width: #{$width-s}) {    display: none;  }}
+.not-l {@media (max-width: #{$width-l}) and (min-width: #{$width-m}) {    display: none;  }}
+.not-xl {@media (max-width: #{$width-xl}) and (min-width: #{$width-l}) {    display: none;  }}
+.not-xxl {@media (min-width: #{$width-xl}) {    display: none;  }}

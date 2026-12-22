@@ -1,0 +1,379 @@
+@keyframes spin {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.spin-animation {
+  animation: spin infinite 10s linear;
+}
+
+@keyframes pulsing {
+  0% {
+    transform: scale(1); /* Originalgröße */
+  }
+  50% {
+    transform: scale(1.2); /* Größer, z.B. 120% */
+  }
+  100% {
+    transform: scale(1); /* Zurück zur Originalgröße */
+  }
+}
+
+.pulsing-animation {
+  animation: pulsing 2s infinite ease-in-out
+}
+
+@keyframes pulsing-shadow {
+  0%, 100% {
+    box-shadow: 0 0 4px 1px var(--color-tertiary-darker); /* Originalgröße */
+    letter-spacing: 0;
+  }
+  50% {
+    box-shadow: 0 0 16px 4px var(--color-tertiary); /* Originalgröße */
+    letter-spacing: .05em;
+  }
+}
+
+.pulsing-shadow-animation {
+  animation: pulsing-shadow 2s infinite ease-in-out
+}
+
+@keyframes pulsing-blur {
+  0%, 100% {
+    filter: blur(5px);
+  }
+  50% {
+    filter: blur(20px);
+
+  }
+}
+
+.pulsing-blur-animation {
+  animation: pulsing-blur 2s infinite ease-in-out
+}
+
+@keyframes bouncing {
+  0% {
+    transform: translateY(0) var(--bounce-animation-scale, scale(1));
+  }
+  20% {
+    transform: translateY(-16px) var(--bounce-animation-scale, scale(1)); /* Etwas nach oben hüpfen */
+  }
+  40% {
+    transform: translateY(0) var(--bounce-animation-scale, scale(1));
+  }
+  60% {
+    transform: translateY(-8px) var(--bounce-animation-scale, scale(1)); /* Kleinerer Bounce */
+  }
+  80% {
+    transform: translateY(0) var(--bounce-animation-scale, scale(1));
+  }
+  100% {
+    transform: translateY(0) var(--bounce-animation-scale, scale(1)); /* Zurück zur Ausgangsposition */
+  }
+}
+
+.bouncing-animation {
+  animation: bouncing 3s infinite ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0); /* Ausgangsposition */
+  }
+  25% {
+    transform: translateX(-10px); /* Wackeln nach links */
+  }
+  50% {
+    transform: translateX(10px); /* Wackeln nach rechts */
+  }
+  75% {
+    transform: translateX(-10px); /* Zurück nach links */
+  }
+}
+
+.shake-animation {
+  animation: shake 0.8s infinite ease-in-out;
+}
+
+@keyframes wobble {
+  0%, 100% {
+    transform: rotate(0) var(--bounce-animation-scale, scale(1));
+  }
+  25% {
+    transform: rotate(5deg) var(--bounce-animation-scale, scale(1)); /* Nach rechts kippen */
+  }
+  50% {
+    transform: rotate(-5deg var(--bounce-animation-scale, scale(1))); /* Nach links kippen */
+  }
+  75% {
+    transform: rotate(3deg) var(--bounce-animation-scale, scale(1)); /* Ein kleinerer Winkel */
+  }
+}
+
+.wobble-animation {
+  animation: wobble 1.2s infinite ease-in-out;
+}
+
+@keyframes jump {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(-20px) rotate(10deg); /* Nach oben mit Drehung */
+  }
+  50% {
+    transform: translateY(0) rotate(0); /* Zurück */
+  }
+  75% {
+    transform: translateY(-10px) rotate(-5deg); /* Leichter "Bounce" */
+  }
+}
+
+.jump-animation {
+  animation: jump 2s infinite ease-in-out;
+}
+
+
+$marquee-animation-duration: 30s;
+$marquee-animation-zIndex: 100;
+$marquee-animation-ScaleX: 1.5;
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%) scaleX(1.0);
+    opacity: 1;
+  }
+  47.86% {
+    opacity: 1;
+  }
+  50%{
+    transform: translateX(80%) scaleX(1.0);
+    opacity: 0;
+  }
+  51%{
+    transform: translateX(-80%) scaleX(1.0);
+    opacity: 0;
+  }
+  53.14% {
+    opacity: 1;
+
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0%) scale(1.0);
+  }
+}
+
+@mixin marquee-animation-child-style {
+  filter: saturate(1);
+  box-shadow: 0 0 20px 8px currentColor;
+  transform: scale($marquee-animation-ScaleX);
+  z-Index: $marquee-animation-zIndex
+}
+
+@keyframes marquee-1-6 {
+  0% {
+    transform: scale(1.0);
+  }
+  14.28% {
+    @include marquee-animation-child-style;
+  }
+  28.57% {
+    transform: scale(1.0);
+  }
+}
+
+@keyframes marquee-2-6 {
+  14.28% {
+    transform: scale(1.0);
+
+  }
+  28.57% {
+    @include marquee-animation-child-style;
+  }
+  42.57% {
+    transform: scale(1.0);
+  }
+}
+
+@keyframes marquee-3-6 {
+  28.57% {
+    transform: scale(1.0);
+  }
+  42.57% {
+    @include marquee-animation-child-style;
+  }
+  57.14% {
+    transform: scale(1.0);
+  }
+}
+
+@keyframes marquee-4-6 {
+  42.57% {
+    transform: scale(1.0);
+  }
+  57.14% {
+    @include marquee-animation-child-style;
+  }
+  71.42% {
+    transform: scale(1.0);
+  }
+}
+
+@keyframes marquee-5-6 {
+  57.14% {
+    transform: scale(1.0);
+
+  }
+  71.42% {
+    @include marquee-animation-child-style;
+  }
+  85.71% {
+    transform: scale(1.0);
+  }
+}
+
+@keyframes marquee-6-6 {
+  71.42% {
+    transform: scale(1.0);
+  }
+  85.71% {
+    @include marquee-animation-child-style;
+  }
+  100% {
+    transform: scale(1.0);
+  }
+}
+
+.marquee-animation {
+  gap: 5rem;
+  animation: marquee $marquee-animation-duration linear infinite;
+  animation-delay: calc(-0.5 * #{$marquee-animation-duration});
+
+  > :nth-child(1) {
+    animation: marquee-6-6 $marquee-animation-duration linear infinite;
+  }
+
+  > :nth-child(2) {
+    animation: marquee-5-6 $marquee-animation-duration linear infinite;
+  }
+
+  > :nth-child(3) {
+    animation: marquee-4-6 $marquee-animation-duration linear infinite;
+  }
+
+  > :nth-child(4) {
+    animation: marquee-3-6 $marquee-animation-duration linear infinite;
+  }
+
+  > :nth-child(5) {
+    animation: marquee-2-6 $marquee-animation-duration linear infinite;
+  }
+
+  > :nth-child(6) {
+    animation: marquee-1-6 $marquee-animation-duration linear infinite;
+  }
+}
+
+@keyframes background-rotating {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+/* Basis: animierter Verlauf (läuft endlos) */
+.rainbow-anim {
+  background-size: 400% 400%;
+  animation: rainbowShift 8s linear infinite;
+  /* Für dunklen Hintergrund gute Lesbarkeit erzwingen */
+  color: #fff;
+}
+
+/* Nur Text einfärben (transparenter Text, Verlauf als Füllung) */
+.rainbow-text {
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  /* optional bessere Lesbarkeit auf dunklem BG */
+  text-shadow: 0 0 6px rgba(0,0,0,0.5);
+}
+
+/* Volle Fläche einfärben */
+.rainbow-bg {
+  border-radius: 8px;            /* optional */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25); /* optional */
+}
+
+/* Paletten */
+.rainbow-fem {
+  background-image: linear-gradient(
+                  -45deg,
+                  #ff4d8d,
+                  #ff77aa,
+                  #cc8bff,
+                  #ff4060,
+                  #ff91c1,
+                  #dc54ff
+  );
+}
+
+.rainbow-masc {
+  background-image: linear-gradient(
+                  -45deg,
+                  #a6d2ff,
+                  #00e5ff,
+                  #15e6b5,
+                  #0bbf72,
+                  #6e9cff
+  );
+}
+
+.rainbow-full {
+  background-image: linear-gradient(
+                  -45deg,
+                  #ff6092,  /* rot */
+                  #ff8a00,  /* orange */
+                  #ffee00,  /* gelb */
+                  #2bff00,  /* grün */
+                  #00e1ff,  /* cyan */
+                  #b2c0ff,  /* blau */
+                  #c681fc,  /* violett */
+                  #ff00d4   /* magenta */
+  );
+}
+
+/* Bewegung des Verlaufs */
+@keyframes rainbowShift {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+
+/* Respektiere reduzierte Bewegungen */
+@media (prefers-reduced-motion: reduce) {
+  .rainbow-anim {
+    animation: none;
+    background-position: 50% 50%;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-70%);
+  }
+}
