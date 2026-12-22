@@ -363,7 +363,7 @@ export const TITLES: AnyObject<Title> = {
     generation: 7,
     remakeGeneration: 7,
     color: "orange",
-    pokemonId: "0800-dawn",
+    pokemonId: "0800-dusk",
     abbreviation: "USO",
   },
   27: {
@@ -373,7 +373,7 @@ export const TITLES: AnyObject<Title> = {
     generation: 7,
     remakeGeneration: 7,
     color: "midnightblue",
-    pokemonId: "0800-dusk",
+    pokemonId: "0800-dawn",
     abbreviation: "UMO",
   },
   28: {
