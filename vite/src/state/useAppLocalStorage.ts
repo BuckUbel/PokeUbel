@@ -9,10 +9,10 @@ let isNewVersion = false;
 
 export function useAppLocalStorage([state, setState]: [AppState, AppStateSetter]) {
 
-  const {getData: getSettings, setData: setSettings} = useLocalStorage("APPLICATION_SETTINGS");
-  const {getData: getDesign, setData: setDesign} = useLocalStorage("DESIGN");
-  const {getData: getPokedex, setData: setPokedex} = useLocalStorage("POKEDEX");
-  const {getData: getGameHelper, setData: setGameHelper} = useLocalStorage("GAMEHELPER");
+  const {getData: getSettings, setData: setSettings} = useLocalStorage("PU_APPLICATION_SETTINGS");
+  const {getData: getDesign, setData: setDesign} = useLocalStorage("PU_DESIGN");
+  const {getData: getPokedex, setData: setPokedex} = useLocalStorage("PU_POKEDEX");
+  const {getData: getGameHelper, setData: setGameHelper} = useLocalStorage("PU_GAMEHELPER");
 
   // Automatic LocalStorage Loading
   useEffect(() => {

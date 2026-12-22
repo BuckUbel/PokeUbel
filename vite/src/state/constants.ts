@@ -12,7 +12,7 @@ export type MODAL_KEYS =
 export class LocalStorageKeys {
   [key:string]: any;
 
-  APPLICATION_SETTINGS: {
+  PU_APPLICATION_SETTINGS: {
     firstStart: Date | null;
     version: string | null;
     sortRegionalsExtra: boolean;
@@ -20,16 +20,16 @@ export class LocalStorageKeys {
     pokemonBuddy: string | null;
     devMode: boolean;
   } = {...defaultAppState.settings};
-  DESIGN: {
+  PU_DESIGN: {
     reducedMotion: boolean;
     coloredPokedex: boolean;
     coloredNavigation: boolean;
     oledBlack: boolean;
   } = {...defaultAppState.design};
-  POKEDEX: {
+  PU_POKEDEX: {
     lastViewedPokemon: string | null;
   } = {lastViewedPokemon: null};
-  GAMEHELPER: {
+  PU_GAMEHELPER: {
     selectedGen: AnyObject<boolean>;
     selectedTitle: number;
     selectedFilterType: string;
