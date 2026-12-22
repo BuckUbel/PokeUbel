@@ -32,26 +32,34 @@ html, body {
   position: relative;
   text-align: center;
   width:100%;
+  // Base for large devices
   @media (width >= responsive.$width-m) {
-    max-width: var(--width-l);
-
     width: calc(90% - (var(--app-horizontal-padding) * 2));
     min-height: calc(100dvh - (var(--nav-height) + var(--app-vertical-padding) + var(--footer-height) + var(--app-vertical-padding)));
     margin: 0 auto;
     padding: calc(var(--nav-height) + var(--app-vertical-padding)) var(--app-horizontal-padding) calc(var(--footer-height) + var(--app-vertical-padding)) var(--app-horizontal-padding);
   }
 
+  // Special for m and l
+  @media (width < responsive.$width-xl) {
+    width: calc(95% - (var(--app-horizontal-padding) * 2));
+  }
+
+  // Special for m
+  @media (width < responsive.$width-l) {
+    max-width: var(--width-l);
+  }
+
+  // Base for small devices
   @media (width < responsive.$width-m) {
     margin: 0 auto;
     width: calc(100% - (var(--app-horizontal-padding) * 2));
     min-height: calc(100dvh - (var(--nav-width) + var(--app-vertical-padding) + var(--footer-height) + var(--app-vertical-padding)));
     padding: var(--app-vertical-padding) var(--app-horizontal-padding) calc(var(--footer-height) + var(--app-vertical-padding)) calc(var(--nav-width) + var(--app-horizontal-padding));
   }
+  // Special for s
   @media (width < responsive.$width-s) {
-    margin: 0 auto;
     width: calc(100% - (var(--app-horizontal-padding) * 3.5));
-    min-height: calc(100dvh - (var(--nav-width) + var(--app-vertical-padding) + var(--footer-height) + var(--app-vertical-padding)));
-    padding: var(--app-vertical-padding) var(--app-horizontal-padding) calc(var(--footer-height) + var(--app-vertical-padding)) calc(var(--nav-width) + var(--app-horizontal-padding));
   }
 }
 

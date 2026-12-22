@@ -8,6 +8,9 @@
   --app-vertical-padding: 3rem;
   --app-horizontal-padding: 2rem;
 
+  @media (width >= responsive.$width-l) and (width < responsive.$width-xl) {
+    --app-horizontal-padding: 0rem;
+  }
   @media (width >= responsive.$width-m) {
     --footer-height: 8rem;
   }
