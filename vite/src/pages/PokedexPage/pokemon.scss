@@ -460,7 +460,7 @@ nav, .navigation-vertical-opener-bubble {
 
   text-shadow: #0d0d0d 1px 1px;
 
-  .card-header, .card-content {
+  .card-header, .card-content, .tag {
     position: relative;
     z-index: 1;
   }
@@ -481,15 +481,20 @@ nav, .navigation-vertical-opener-bubble {
 
   .pokemon-background {
     position: absolute;
-    left: 0;
-    top: 0;
+    inset: 0;
+    margin: auto;
+    min-width: 300px;
+    min-height: 200px;
     max-width: calc(100% - 32px);
     max-height: calc(100% - 32px);
+    object-fit: cover;
+
     z-index: 0;
+    pointer-events: none;
+    user-select: none;
 
-    filter: brightness(0.6) blur(4px) opacity(0.6);
-
-    padding: 16px;
+    transform: scale(1.08);
+    filter: brightness(0.65) saturate(1.25) contrast(1.05) blur(6px) opacity(0.6);
   }
 }
 

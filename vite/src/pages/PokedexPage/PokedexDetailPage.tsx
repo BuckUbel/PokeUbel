@@ -1,7 +1,7 @@
 import "@/pages/PokedexPage/pokemon.scss"
 import {useNavigate, useParams} from "react-router";
 import {shadowUseAppState, useAppState} from "@/state/useAppState.ts";
-import {GENERATIONS, Terrains, TitlesArray} from "@/data/Pokedata.ts";
+import {GENERATIONS, Terrains, TitlesArray, TypesEN} from "@/data/Pokedata.ts";
 import {capitalize, getPostScore, getPrevScore} from "@/util/string.ts";
 import React, {useEffect, useState} from "react";
 import Card from "@/elements/Card/Card.tsx";
@@ -16,6 +16,10 @@ import {searchPokeString} from "@/helper/searchPokeString.ts";
 import TextField from "@/elements/Input/TextField.tsx";
 import {Icon} from "@iconify/react";
 import {Pokemon} from "@/data/Pokemon.ts";
+import TagsContainer from "@/elements/Tag/TagsContainer.tsx";
+import ColorTag from "@/elements/Tag/ColorTag.tsx";
+import {getColorByType} from "@/pages/PokedexPage/getPokeBubbleData.ts";
+import {getRandomInt} from "@/util/math.ts";
 
 function getRegionName(nationalId: string) {
   let region = getPostScore(nationalId);
@@ -99,7 +103,7 @@ function PokedexDetailPage() {
   return (
     <>
       <Card className={"breadcrumbs poke-detail-search"}>
-        <div className={" container-row container-row-mini"}>
+        <div className={"container-row container-row-mini"}>
           {prevPokemon && <button
             className={"breadcrumbs-button"}
             onClick={() => navigate(ROUTES.POKEDEX_DETAIL.replace(":id", prevPokemon.nationalId))}>
@@ -118,6 +122,26 @@ function PokedexDetailPage() {
             <PokedexSpriteButtonContent pokemon={nextPokemon}/> ←
           </button>}
         </div>
+      </Card>
+      <Card
+        className={"pokemon-info-card"}
+        style={{flex: "0 0 auto", minWidth: "300px", background: pokemon.color[0]}}
+        headline={<h3>
+          #{pokemon.originalId ?? pokemon.nationalId} - {pokemon.nameDE}
+        </h3>}
+      >
+        <TagsContainer>
+          {pokemon.types.map((type, index) =>
+            <ColorTag key={type + index} filled color={getColorByType(type)}>{TypesEN[type]}</ColorTag>
+          )}
+        </TagsContainer>
+        <div className={"container-col card-content"}>
+          <p>Stammend aus der {pokemon.generation}. Generation, {region}</p>
+          <p>Lebt {Terrains[pokemon.habitat]}!</p>
+          <p><i>EN</i> {capitalize(pokemon.name)}</p>
+          {/*// TODO fill whole card with the colors of types*/}
+        </div>
+        <img className={"pokemon-background"} src={getPokeImgSrc(sprites[getRandomInt(0, sprites.length - 1)] ?? "")}/>
       </Card>
       <div className={"container-col"}>
         <div className={"container-row container-row-maxi"} style={{flexWrap: "nowrap"}}>
@@ -146,22 +170,6 @@ function PokedexDetailPage() {
         </div>
         <div className={"container-row container-row-maxi"} style={{flexWrap: "nowrap"}}>
 
-          <Card
-            className={"pokemon-info-card"}
-            style={{flex: "0 0 auto", minWidth: "300px", background: pokemon.color[0]}}
-            headline={<h3>
-              #{pokemon.originalId ?? pokemon.nationalId} - {pokemon.nameDE}
-            </h3>}
-          >
-            {/*<ImageBTX src={getPokeImgSrc(pokemon.artwork ?? "")} alt={""}/>*/}
-            <img className={"pokemon-background"} src={getPokeImgSrc(pokemon.artwork ?? "")}/>
-            <div className={"container-col card-content"}>
-              <p>Stammend aus der {pokemon.generation}. Generation, {region}</p>
-              <p>Lebt {Terrains[pokemon.habitat]}!</p>
-              <p><i>EN</i> {capitalize(pokemon.name)}</p>
-              {/*// TODO fill whole card with the colors of types*/}
-            </div>
-          </Card>
 
           <CollapseCard
             style={{flex: "1 1 auto", minWidth: "0"}}
