@@ -7,6 +7,7 @@ import Tag from "@/elements/Tag/Tag.tsx";
 import CollapseCard from "@/elements/Card/CollapseCard.tsx";
 import {Icon} from "@iconify/react";
 import {setSmallerKeys} from "@/helper/setSmallerKeys.ts";
+import {useEffect, useRef} from "react";
 
 const titles = TitlesArray;
 const generationKeys = Object.keys(GENERATIONS) as any as number[];
@@ -17,7 +18,20 @@ function GenSelector() {
   const [selectedGen, setSelectedGen] = useAppState("gameHelper", "selectedGen");
   const [selectedTitle, setSelectedTitle] = useAppState("gameHelper", "selectedTitle");
   const genSelectorCollapsedState = useAppState("gameHelper", "genSelectorCollapsed");
-  const [genSelectorCollapsed] = genSelectorCollapsedState
+  const [genSelectorCollapsed, setGenSelectorCollapsed] = genSelectorCollapsedState
+
+  const selectedTitleRef = useRef(selectedTitle);
+  selectedTitleRef.current = selectedTitle;
+  useEffect(() => {
+    if (selectedTitleRef.current>=0) {
+      setGenSelectorCollapsed(true);
+    }
+    return () => {
+      if (selectedTitleRef.current>=0) {
+        setGenSelectorCollapsed(true);
+      }
+    };
+  }, []);
 
   return (
     <>
