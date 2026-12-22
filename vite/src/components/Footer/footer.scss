@@ -17,6 +17,10 @@ footer {
     left: calc(var(--nav-width) + 2rem);
     width: calc(100% - calc(var(--nav-width) + 6rem));
   }
+  @media (width < responsive.$width-s) {
+    left: calc(var(--nav-width) + 1rem);
+    width: calc(100% - calc(var(--nav-width) + 4rem));
+  }
 
   .footer-container {
     margin: 0 auto;

@@ -69,13 +69,18 @@
     cursor: pointer !important;
   }
 }
+
 .container-col {
   flex-direction: column;
+  @media (width < responsive.$width-s) {
+    width: 100%;
+  }
 }
 
 .container-row {
   @media (width < responsive.$width-s) {
     flex-direction: column;
+    width: 100%;
     &.container-row-mini {
       flex-direction: row;
     }
@@ -86,7 +91,6 @@
     }
   }
 }
-
 
 
 .button-list {
@@ -408,6 +412,6 @@
   }
 }
 
-.highlighted{
+.highlighted {
   color: var(--color-primary)
 }
